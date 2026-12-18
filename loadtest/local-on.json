@@ -1,0 +1,162 @@
+{
+  "started": "2026-12-18T16:12:38.663Z",
+  "seconds": 600,
+  "mode": "on",
+  "users": 4,
+  "requests": 19270,
+  "writes": 1927,
+  "reads": 17343,
+  "errors": 0,
+  "errorPct": 0,
+  "rps": 32.12,
+  "p50": 2.42,
+  "p95": 7.73,
+  "p99": 15.3,
+  "sql": 7721,
+  "sqlPerSec": 12.87,
+  "hits": 11549,
+  "misses": 13,
+  "hitPct": 99.89,
+  "samples": [
+    {
+      "second": 30,
+      "requests": 80,
+      "errors": 0,
+      "sql": 33,
+      "hits": 47
+    },
+    {
+      "second": 60,
+      "requests": 410,
+      "errors": 0,
+      "sql": 165,
+      "hits": 245
+    },
+    {
+      "second": 90,
+      "requests": 980,
+      "errors": 0,
+      "sql": 394,
+      "hits": 586
+    },
+    {
+      "second": 120,
+      "requests": 1710,
+      "errors": 0,
+      "sql": 687,
+      "hits": 1023
+    },
+    {
+      "second": 150,
+      "requests": 2680,
+      "errors": 0,
+      "sql": 1075,
+      "hits": 1605
+    },
+    {
+      "second": 180,
+      "requests": 3900,
+      "errors": 0,
+      "sql": 1564,
+      "hits": 2336
+    },
+    {
+      "second": 210,
+      "requests": 5200,
+      "errors": 0,
+      "sql": 2085,
+      "hits": 3115
+    },
+    {
+      "second": 240,
+      "requests": 6500,
+      "errors": 0,
+      "sql": 2605,
+      "hits": 3895
+    },
+    {
+      "second": 270,
+      "requests": 7760,
+      "errors": 0,
+      "sql": 3110,
+      "hits": 4650
+    },
+    {
+      "second": 300,
+      "requests": 9024,
+      "errors": 0,
+      "sql": 3617,
+      "hits": 5407
+    },
+    {
+      "second": 330,
+      "requests": 10310,
+      "errors": 0,
+      "sql": 4131,
+      "hits": 6179
+    },
+    {
+      "second": 360,
+      "requests": 11590,
+      "errors": 0,
+      "sql": 4644,
+      "hits": 6946
+    },
+    {
+      "second": 390,
+      "requests": 12870,
+      "errors": 0,
+      "sql": 5157,
+      "hits": 7713
+    },
+    {
+      "second": 420,
+      "requests": 14150,
+      "errors": 0,
+      "sql": 5669,
+      "hits": 8481
+    },
+    {
+      "second": 450,
+      "requests": 15430,
+      "errors": 0,
+      "sql": 6182,
+      "hits": 9248
+    },
+    {
+      "second": 480,
+      "requests": 16710,
+      "errors": 0,
+      "sql": 6695,
+      "hits": 10015
+    },
+    {
+      "second": 510,
+      "requests": 17830,
+      "errors": 0,
+      "sql": 7143,
+      "hits": 10687
+    },
+    {
+      "second": 540,
+      "requests": 18630,
+      "errors": 0,
+      "sql": 7464,
+      "hits": 11166
+    },
+    {
+      "second": 570,
+      "requests": 19110,
+      "errors": 0,
+      "sql": 7657,
+      "hits": 11453
+    },
+    {
+      "second": 600,
+      "requests": 19270,
+      "errors": 0,
+      "sql": 7721,
+      "hits": 11549
+    }
+  ]
+}
