@@ -1,0 +1,53 @@
+name: Study Shelf
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: study-shelf-main
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts && npm test
+      - run: docker build -t study-shelf:test .
+      - run: docker build -t sensors:test lab3/emulator
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'eu-central-1' }}
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: login
+      - name: Build and publish
+        env:
+          REGISTRY: ${{ steps.login.outputs.registry }}
+        run: |
+          IMAGE="$REGISTRY/study-shelf:$GITHUB_SHA"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Update ECS
+        run: |
+          set -euo pipefail
+          arn=$(aws ecs describe-services --cluster study-shelf --services shelf-api --query 'services[0].taskDefinition' --output text)
+          aws ecs describe-task-definition --task-definition "$arn" --query taskDefinition |
+            jq --arg image "$IMAGE" '.containerDefinitions[0].image=$image | del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy,.deregisteredAt)' > task.json
+          next=$(aws ecs register-task-definition --cli-input-json file://task.json --query taskDefinition.taskDefinitionArn --output text)
+          aws ecs update-service --cluster study-shelf --service shelf-api --task-definition "$next" --query service.status
+          aws ecs wait services-stable --cluster study-shelf --services shelf-api

@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16.11-alpine
+    environment:
+      POSTGRES_USER: shelf
+      POSTGRES_DB: shelf
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Create .env first}
+    volumes:
+      - shelf_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U shelf -d shelf"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      PGHOST: db
+      PGDATABASE: shelf
+      PGUSER: shelf
+      PGPASSWORD: ${DB_PASSWORD}
+      HOST: 0.0.0.0
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  shelf_data:

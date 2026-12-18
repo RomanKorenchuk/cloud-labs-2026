@@ -1,0 +1,26 @@
+services:
+  receiver:
+    image: node:24.11.0-bookworm-slim
+    user: node
+    working_dir: /srv
+    volumes:
+      - ./lab3:/srv:ro
+    command: ["node","local.mjs"]
+    ports: ["127.0.0.1:8090:8090"]
+    environment:
+      PGHOST: db
+      PGDATABASE: shelf
+      PGUSER: shelf
+      PGPASSWORD: ${DB_PASSWORD}
+      API_KEY: ${API_KEY:?Run node setup.mjs}
+    depends_on:
+      db:
+        condition: service_healthy
+  emulator:
+    profiles: ["demo"]
+    build: ./lab3/emulator
+    environment:
+      API_KEY: ${API_KEY}
+      BASE_URL: http://receiver:8090
+      SECONDS_TO_RUN: ${SECONDS_TO_RUN:-300}
+    depends_on: [receiver]

@@ -1,0 +1,162 @@
+{
+  "started": "2026-12-18T16:02:38.438Z",
+  "seconds": 600,
+  "mode": "off",
+  "users": 4,
+  "requests": 19250,
+  "writes": 1925,
+  "reads": 17325,
+  "errors": 0,
+  "errorPct": 0,
+  "rps": 32.08,
+  "p50": 2.89,
+  "p95": 6.22,
+  "p99": 11.11,
+  "sql": 19250,
+  "sqlPerSec": 32.08,
+  "hits": 0,
+  "misses": 0,
+  "hitPct": 0,
+  "samples": [
+    {
+      "second": 30,
+      "requests": 80,
+      "errors": 0,
+      "sql": 80,
+      "hits": 0
+    },
+    {
+      "second": 60,
+      "requests": 410,
+      "errors": 0,
+      "sql": 410,
+      "hits": 0
+    },
+    {
+      "second": 90,
+      "requests": 980,
+      "errors": 0,
+      "sql": 980,
+      "hits": 0
+    },
+    {
+      "second": 120,
+      "requests": 1690,
+      "errors": 0,
+      "sql": 1690,
+      "hits": 0
+    },
+    {
+      "second": 150,
+      "requests": 2650,
+      "errors": 0,
+      "sql": 2650,
+      "hits": 0
+    },
+    {
+      "second": 180,
+      "requests": 3850,
+      "errors": 0,
+      "sql": 3850,
+      "hits": 0
+    },
+    {
+      "second": 210,
+      "requests": 5140,
+      "errors": 0,
+      "sql": 5140,
+      "hits": 0
+    },
+    {
+      "second": 240,
+      "requests": 6420,
+      "errors": 0,
+      "sql": 6420,
+      "hits": 0
+    },
+    {
+      "second": 270,
+      "requests": 7704,
+      "errors": 0,
+      "sql": 7704,
+      "hits": 0
+    },
+    {
+      "second": 300,
+      "requests": 8980,
+      "errors": 0,
+      "sql": 8980,
+      "hits": 0
+    },
+    {
+      "second": 330,
+      "requests": 10260,
+      "errors": 0,
+      "sql": 10260,
+      "hits": 0
+    },
+    {
+      "second": 360,
+      "requests": 11540,
+      "errors": 0,
+      "sql": 11540,
+      "hits": 0
+    },
+    {
+      "second": 390,
+      "requests": 12820,
+      "errors": 0,
+      "sql": 12820,
+      "hits": 0
+    },
+    {
+      "second": 420,
+      "requests": 14120,
+      "errors": 0,
+      "sql": 14120,
+      "hits": 0
+    },
+    {
+      "second": 450,
+      "requests": 15400,
+      "errors": 0,
+      "sql": 15400,
+      "hits": 0
+    },
+    {
+      "second": 480,
+      "requests": 16680,
+      "errors": 0,
+      "sql": 16680,
+      "hits": 0
+    },
+    {
+      "second": 510,
+      "requests": 17800,
+      "errors": 0,
+      "sql": 17800,
+      "hits": 0
+    },
+    {
+      "second": 540,
+      "requests": 18600,
+      "errors": 0,
+      "sql": 18600,
+      "hits": 0
+    },
+    {
+      "second": 570,
+      "requests": 19090,
+      "errors": 0,
+      "sql": 19090,
+      "hits": 0
+    },
+    {
+      "second": 600,
+      "requests": 19250,
+      "errors": 0,
+      "sql": 19250,
+      "hits": 0
+    }
+  ]
+}

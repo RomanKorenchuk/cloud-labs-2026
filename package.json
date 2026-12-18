@@ -1,0 +1,17 @@
+{
+  "name": "study-shelf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node app/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "iot": "node lab3/local.mjs"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}
