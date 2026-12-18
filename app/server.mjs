@@ -21,7 +21,7 @@ async function route(req, res) {
   }
   try {
     if (req.method === 'GET' && url.pathname === '/')
-      return reply(200, { name: revision, paths: ['/health', '/books', '/books/{id}'] });
+      return reply(200, { name: revision, paths: ['/health', '/books', '/books/{id}', '/books/search?q=Solaris'] });
     if (req.method === 'GET' && url.pathname === '/health') {
       await db.query('SELECT 1');
       return reply(200, { status: 'ok' }, 'NONE', 1);
@@ -52,6 +52,18 @@ async function route(req, res) {
       const { rows } = await db.query('SELECT * FROM books ORDER BY id DESC LIMIT 25');
       if (enabled) cache = { rows, until: Date.now() + ttl };
       return reply(200, rows, enabled ? 'MISS' : 'BYPASS', 1);
+    }
+    if (req.method === 'GET' && url.pathname === '/books/search') {
+      const term = url.searchParams.get('q')?.trim();
+      if (!term || term.length > 120 || term.includes('\0'))
+        return reply(400, { error: 'Expected q (1..120)' });
+      const { rows } = await db.query(
+        `SELECT id, title, author, added_at FROM books
+         WHERE strpos(lower(title), lower($1)) > 0 OR strpos(lower(author), lower($1)) > 0
+         ORDER BY id DESC LIMIT 25`,
+        [term],
+      );
+      return reply(200, rows, 'BYPASS', 1);
     }
     const match = url.pathname.match(/^\/books\/(\d{1,9})$/);
     if (req.method === 'GET' && match) {

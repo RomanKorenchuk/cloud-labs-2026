@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Теплиця 02 · Результати вимірювань</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#16382e;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main,header>div{width:min(1100px,92%);margin:auto}header{background:#133e34;color:#eff8ed}
+header>div,.row,nav,.tabs,.logo,.legend{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header>div{padding:18px 0}.logo{font-weight:650;font-size:18px;letter-spacing:-.4px}
+header small{color:#d3e4dc}main{padding:32px 0 45px}nav,.tabs,.legend{justify-content:flex-start;gap:5px}
+button{font:inherit;font-size:14px;cursor:pointer;color:inherit;padding:8px 14px;border-radius:8px;border:1px solid #cdd9d2;background:white}
+button:hover{background:#e0ebe5}button:focus-visible{outline:3px solid #dd7a39;outline-offset:2px}
+nav button{background:transparent;color:#edfff8;border-color:transparent}nav button:hover{background:#265a49}
+nav button[aria-pressed=true]{background:#cef0ac;color:#173d32}
+.tabs button[aria-pressed=true]{background:#194d40;color:white;border-color:#194d40}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1.5px;line-height:1.15}h2{font-size:21px;letter-spacing:-.55px}
+p,small{color:#546b63}p{margin-top:7px}small{font-size:14px}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0 16px}
+article,section{background:white;border-radius:15px;border:1px solid #dae2dc;padding:22px}
+article:first-child{background:#164b3c;color:white}article:first-child small{color:#cbe6d7}
+strong{font-weight:640}article strong{display:block;font-size:clamp(24px,3vw,36px);letter-spacing:-1px;margin:5px 0}
+section{padding:26px}.chart{display:grid;height:205px;gap:0;margin:14px 0 5px;align-items:end;background:repeating-linear-gradient(to top,#ebf0ed 0px,#ebf0ed 1px,transparent 1px,transparent 25%);border-bottom:1px solid #c5d6cc}
+.bar{border:0;background:transparent;height:100%;padding:0 9%;display:flex;align-items:end;gap:4%;border-radius:0}
+.bar i{flex:1;background:#46917d;border-radius:4px 4px 0 0;min-height:1px}
+.bar:hover{background:#eff6f0}.bar[aria-pressed=true]{background:#fdf2e9}.bar[aria-pressed=true] i:first-child{background:#d56736}
+.bar i+i{background:#80b7d3}.axis{display:flex;justify-content:space-between;font-size:12px;color:#546b63}
+#detail{display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap;background:#f3f6f2;padding:15px 18px;margin:20px 0 0;border-radius:9px}
+#detail strong{display:block;font-size:19px}#detail div:first-child strong{color:#ae481e}
+#note{font-size:15px;margin-top:15px}.legend{gap:16px;font-size:14px;color:#436459;margin:18px 0 0}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:#46917d}
+.legend span+span:before{background:#80b7d3}.legend .selected:before{background:#d56736}
+footer{font-size:13px;color:#5c7268;margin-top:15px}
+@media(max-width:680px){#stats{gap:7px}article{padding:12px 8px}article strong{font-size:22px}article small{font-size:12px}section{padding:16px}.tabs button,nav button{padding:6px 8px;font-size:13px}.chart{height:165px}main{padding-top:22px}}
+</style>
+<header><div>
+<div class="logo"><svg viewBox="0 0 36 36" width="35" height="35" fill="none" stroke="#ceefaa" stroke-width="2.3" stroke-linejoin="round"><path d="M3 31V13L18 3l15 10v18H3Zm15 0V19m0 6c-6 0-9-4-9-9 7 0 9 4 9 9Zm0-4c0-6 3-9 9-9 0 6-4 9-9 9Z"/></svg>Хмарні технології</div>
+<nav><button data-view="green">Теплиця</button><button data-view="cache">Кеш каталогу</button></nav>
+<small>Локальний тест · 18.12.2026</small></div></header>
+<main>
+<div class="row"><div><h1 id="title"></h1><p id="subtitle"></p></div><button id="download">↓ Завантажити CSV</button></div>
+<div id="stats"></div>
+<section>
+<div class="row"><h2 id="heading"></h2>
+<div class="tabs"><button data-sensor="all">Усі</button><button data-sensor="temperature">Температура</button><button data-sensor="humidity">Вологість</button><button data-sensor="light">Світло</button></div></div>
+<div class="legend"></div>
+<div class="chart" role="group" aria-label="Виберіть часовий інтервал"></div>
+<div class="axis"></div>
+<div id="detail" aria-live="polite"></div>
+<p id="note"></p>
+</section>
+<footer id="source"></footer>
+</main>
+<script id="results" type="application/json">{"sensors":[{"sensor":"humidity","bucket":0,"total":123,"alerts":15,"mean":56.93,"low":15.95,"high":97.9},{"sensor":"humidity","bucket":1,"total":124,"alerts":10,"mean":56.65,"low":15.76,"high":97.53},{"sensor":"humidity","bucket":2,"total":123,"alerts":14,"mean":57.41,"low":15.66,"high":97.94},{"sensor":"humidity","bucket":3,"total":123,"alerts":10,"mean":54.61,"low":15.95,"high":97.95},{"sensor":"humidity","bucket":4,"total":124,"alerts":12,"mean":56.46,"low":15.66,"high":97.76},{"sensor":"humidity","bucket":5,"total":123,"alerts":12,"mean":56.28,"low":16.12,"high":97.82},{"sensor":"humidity","bucket":6,"total":123,"alerts":6,"mean":58.88,"low":16.68,"high":97.51},{"sensor":"humidity","bucket":7,"total":124,"alerts":13,"mean":53.04,"low":15.54,"high":96.86},{"sensor":"humidity","bucket":8,"total":123,"alerts":9,"mean":57.11,"low":15.07,"high":96.44},{"sensor":"humidity","bucket":9,"total":124,"alerts":9,"mean":57.15,"low":15.95,"high":96.04},{"sensor":"humidity","bucket":10,"total":123,"alerts":7,"mean":57.77,"low":16.1,"high":97.69},{"sensor":"humidity","bucket":11,"total":124,"alerts":11,"mean":56.95,"low":15.03,"high":97.88},{"sensor":"humidity","bucket":12,"total":124,"alerts":17,"mean":58.32,"low":15.22,"high":97.85},{"sensor":"humidity","bucket":13,"total":123,"alerts":12,"mean":57.91,"low":15.62,"high":97.8},{"sensor":"humidity","bucket":14,"total":123,"alerts":10,"mean":54.66,"low":15.61,"high":97.38},{"sensor":"humidity","bucket":15,"total":124,"alerts":8,"mean":55.59,"low":15.94,"high":96.5},{"sensor":"humidity","bucket":16,"total":123,"alerts":11,"mean":55.99,"low":15.27,"high":97.47},{"sensor":"humidity","bucket":17,"total":124,"alerts":6,"mean":56.37,"low":15.93,"high":97.55},{"sensor":"humidity","bucket":18,"total":123,"alerts":12,"mean":55.8,"low":15.09,"high":97.18},{"sensor":"humidity","bucket":19,"total":123,"alerts":14,"mean":57.51,"low":15.86,"high":97.91},{"sensor":"humidity","bucket":20,"total":124,"alerts":10,"mean":55.86,"low":15.63,"high":97.83},{"sensor":"humidity","bucket":21,"total":124,"alerts":8,"mean":56.7,"low":15.24,"high":97.06},{"sensor":"humidity","bucket":22,"total":124,"alerts":8,"mean":56.15,"low":16.76,"high":97.92},{"sensor":"humidity","bucket":23,"total":123,"alerts":15,"mean":54.05,"low":15.02,"high":97.16},{"sensor":"humidity","bucket":24,"total":124,"alerts":11,"mean":58.02,"low":15.24,"high":97.29},{"sensor":"humidity","bucket":25,"total":124,"alerts":13,"mean":59.37,"low":16.56,"high":97.4},{"sensor":"humidity","bucket":26,"total":123,"alerts":12,"mean":57.04,"low":16.2,"high":97.14},{"sensor":"humidity","bucket":27,"total":124,"alerts":18,"mean":52.86,"low":15.33,"high":97.62},{"sensor":"humidity","bucket":28,"total":124,"alerts":12,"mean":56.07,"low":15.09,"high":97.79},{"sensor":"humidity","bucket":29,"total":124,"alerts":13,"mean":55.95,"low":15.46,"high":96.9},{"sensor":"light","bucket":0,"total":99,"alerts":2,"mean":61593.38,"low":2431.82,"high":123766.99},{"sensor":"light","bucket":1,"total":99,"alerts":1,"mean":60306.3,"low":557.32,"high":124342.97},{"sensor":"light","bucket":2,"total":99,"alerts":4,"mean":58708.92,"low":715.11,"high":123894.92},{"sensor":"light","bucket":3,"total":99,"alerts":0,"mean":59596.85,"low":1974.63,"high":118524.87},{"sensor":"light","bucket":4,"total":99,"alerts":1,"mean":60500.52,"low":668.34,"high":121337.63},{"sensor":"light","bucket":5,"total":99,"alerts":5,"mean":63438.85,"low":415.06,"high":124313.36},{"sensor":"light","bucket":6,"total":99,"alerts":4,"mean":68412.31,"low":578.16,"high":124544.25},{"sensor":"light","bucket":7,"total":99,"alerts":4,"mean":67446.2,"low":443.09,"high":124590.61},{"sensor":"light","bucket":8,"total":99,"alerts":8,"mean":64316.47,"low":2960.97,"high":124844.21},{"sensor":"light","bucket":9,"total":99,"alerts":2,"mean":65394.27,"low":228.9,"high":121567.77},{"sensor":"light","bucket":10,"total":99,"alerts":3,"mean":60777.88,"low":602.74,"high":121719.3},{"sensor":"light","bucket":11,"total":99,"alerts":5,"mean":62750.33,"low":520.34,"high":124688.41},{"sensor":"light","bucket":12,"total":99,"alerts":4,"mean":60730.76,"low":327.34,"high":122481.44},{"sensor":"light","bucket":13,"total":99,"alerts":3,"mean":64704.21,"low":350.72,"high":124241.74},{"sensor":"light","bucket":14,"total":99,"alerts":2,"mean":66647.98,"low":416.54,"high":123739.29},{"sensor":"light","bucket":15,"total":99,"alerts":6,"mean":59718.49,"low":229.39,"high":124888.66},{"sensor":"light","bucket":16,"total":99,"alerts":2,"mean":56956.63,"low":361.83,"high":123400.65},{"sensor":"light","bucket":17,"total":99,"alerts":6,"mean":60024.03,"low":2412.09,"high":124934.37},{"sensor":"light","bucket":18,"total":99,"alerts":3,"mean":62360.43,"low":264.19,"high":124075.17},{"sensor":"light","bucket":19,"total":99,"alerts":7,"mean":72345.29,"low":3451.22,"high":124171.49},{"sensor":"light","bucket":20,"total":99,"alerts":3,"mean":62233.92,"low":1582.45,"high":124546.83},{"sensor":"light","bucket":21,"total":99,"alerts":3,"mean":59113.25,"low":497.3,"high":122259.47},{"sensor":"light","bucket":22,"total":99,"alerts":1,"mean":62857.96,"low":1830.63,"high":123135.05},{"sensor":"light","bucket":23,"total":99,"alerts":2,"mean":59663.5,"low":802.78,"high":123974.32},{"sensor":"light","bucket":24,"total":99,"alerts":2,"mean":59148.51,"low":67.99,"high":124042.39},{"sensor":"light","bucket":25,"total":99,"alerts":2,"mean":63013.98,"low":2911.28,"high":124998.13},{"sensor":"light","bucket":26,"total":99,"alerts":5,"mean":57190.08,"low":1086.75,"high":124288.11},{"sensor":"light","bucket":27,"total":99,"alerts":1,"mean":62594.55,"low":799.6,"high":122775.22},{"sensor":"light","bucket":28,"total":99,"alerts":5,"mean":66987.66,"low":468.58,"high":124869.05},{"sensor":"light","bucket":29,"total":100,"alerts":6,"mean":62642.64,"low":241.14,"high":124843.46},{"sensor":"temperature","bucket":0,"total":164,"alerts":13,"mean":22.84,"low":4.07,"high":39.87},{"sensor":"temperature","bucket":1,"total":164,"alerts":17,"mean":21.39,"low":4.37,"high":39.7},{"sensor":"temperature","bucket":2,"total":164,"alerts":4,"mean":22.77,"low":4.16,"high":39.1},{"sensor":"temperature","bucket":3,"total":163,"alerts":11,"mean":21.64,"low":4.19,"high":39.79},{"sensor":"temperature","bucket":4,"total":164,"alerts":21,"mean":23.02,"low":4.34,"high":39.87},{"sensor":"temperature","bucket":5,"total":164,"alerts":9,"mean":21.51,"low":4.63,"high":39.98},{"sensor":"temperature","bucket":6,"total":164,"alerts":12,"mean":20.42,"low":4.37,"high":39.86},{"sensor":"temperature","bucket":7,"total":164,"alerts":14,"mean":22.69,"low":4.16,"high":39.63},{"sensor":"temperature","bucket":8,"total":164,"alerts":11,"mean":20.86,"low":4.02,"high":39.9},{"sensor":"temperature","bucket":9,"total":164,"alerts":12,"mean":21.46,"low":4.15,"high":39.85},{"sensor":"temperature","bucket":10,"total":164,"alerts":13,"mean":20.49,"low":4.27,"high":39.81},{"sensor":"temperature","bucket":11,"total":164,"alerts":19,"mean":23.12,"low":4.01,"high":39.83},{"sensor":"temperature","bucket":12,"total":164,"alerts":16,"mean":22.75,"low":4.08,"high":39.93},{"sensor":"temperature","bucket":13,"total":164,"alerts":9,"mean":20.91,"low":4.27,"high":39.39},{"sensor":"temperature","bucket":14,"total":164,"alerts":9,"mean":21.7,"low":4,"high":39.71},{"sensor":"temperature","bucket":15,"total":164,"alerts":20,"mean":20.96,"low":4.01,"high":39.93},{"sensor":"temperature","bucket":16,"total":165,"alerts":15,"mean":21.83,"low":4.45,"high":39.92},{"sensor":"temperature","bucket":17,"total":164,"alerts":15,"mean":22.64,"low":4.05,"high":39.69},{"sensor":"temperature","bucket":18,"total":164,"alerts":12,"mean":22.92,"low":4.4,"high":39.73},{"sensor":"temperature","bucket":19,"total":164,"alerts":9,"mean":22.04,"low":4.36,"high":39.94},{"sensor":"temperature","bucket":20,"total":164,"alerts":9,"mean":22.69,"low":5.06,"high":39.77},{"sensor":"temperature","bucket":21,"total":164,"alerts":12,"mean":21.78,"low":4.03,"high":39.98},{"sensor":"temperature","bucket":22,"total":164,"alerts":11,"mean":21.84,"low":4.1,"high":39.93},{"sensor":"temperature","bucket":23,"total":164,"alerts":17,"mean":20.91,"low":4.31,"high":39.96},{"sensor":"temperature","bucket":24,"total":164,"alerts":16,"mean":22.81,"low":4.25,"high":40},{"sensor":"temperature","bucket":25,"total":164,"alerts":14,"mean":21.91,"low":4.03,"high":39.67},{"sensor":"temperature","bucket":26,"total":165,"alerts":17,"mean":23.07,"low":4.05,"high":39.81},{"sensor":"temperature","bucket":27,"total":164,"alerts":14,"mean":22.73,"low":4.27,"high":39.76},{"sensor":"temperature","bucket":28,"total":164,"alerts":18,"mean":21.1,"low":4.02,"high":39.89},{"sensor":"temperature","bucket":29,"total":164,"alerts":16,"mean":21.7,"low":4.03,"high":39.18}],"runs":[{"requests":19250,"sql":19250,"p95":6.22,"hits":0,"misses":0,"series":[410,1280,2160,2570,2560,2560,2580,2560,1920,650]},{"requests":19270,"sql":7721,"p95":7.73,"hits":11549,"misses":13,"series":[165,522,877,1041,1012,1027,1025,1026,769,257]}]}</script>
+<script>
+const $ = s => document.querySelector(s);
+const {sensors, runs:[off,on]} = JSON.parse($('#results').textContent);
+const units = {temperature:'°C', humidity:'%', light:'лк'};
+const fmt = n => n.toLocaleString('uk-UA',{maximumFractionDigits:2});
+const percent = (a,b) => fmt(a*100/b)+' %';
+const clock = t => Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const span = (i,step) => clock(i*step)+'–'+clock((i+1)*step);
+const stat = (label,n,unit) => '<article><small>'+label+'</small><strong>'+n+'</strong><small>'+unit+'</small></article>';
+const field = (label,value) => '<div><small>'+label+'</small><strong>'+value+'</strong></div>';
+let view='green',sensor='all',csv;
+function graph(values,step,details) {
+ const target=$('.chart');
+ const peak=Math.max(...values.flat());
+ const first=values.findIndex(v=>v.includes(peak));
+ target.style.gridTemplateColumns='repeat('+values.length+',1fr)';
+ target.replaceChildren();
+ function select(i){
+   [...target.children].forEach((btn,k)=>btn.setAttribute('aria-pressed',i===k));
+   $('#detail').innerHTML=field('Час від старту',span(i,step))+details(i);
+ }
+ values.forEach((v,i)=>{
+   const button=document.createElement('button');
+   button.className='bar';
+   button.title=span(i,step)+' · '+v.map(fmt).join(' / ');
+   button.setAttribute('aria-label',button.title);
+   button.innerHTML=v.map(n=>'<i style="height:'+n/peak*94+'%"></i>').join('');
+   button.onclick=()=>select(i);
+   button.onkeydown=e=>{
+     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+     const next=target.children[i+(e.key==='ArrowLeft'?-1:1)];
+     if(next){next.focus();next.click()}
+   };
+   target.append(button);
+ });
+ const count=step===10?5:10;
+ $('.axis').innerHTML=Array.from({length:count+1},(_,i)=>'<span>'+clock(i*60)+'</span>').join('');
+ select(first);
+}
+function greenhouse(){
+ const data=sensors.filter(x=>sensor==='all'||x.sensor===sensor);
+ const sum=(arr,k)=>arr.reduce((n,x)=>n+x[k],0);
+ const total=sum(data,'total'), alerts=sum(data,'alerts');
+ const rows=Array.from({length:30},(_,i)=>{
+   const group=data.filter(x=>x.bucket===i);
+   return {total:sum(group,'total'),alerts:sum(group,'alerts'),sample:group[0]};
+ });
+ $('#title').textContent='Теплиця №2';
+ $('#subtitle').textContent='П’ять хвилин спостережень за трьома датчиками';
+ $('#stats').innerHTML=stat('Вимірювання',fmt(total),'за 300 секунд')+stat('Поза межами',fmt(alerts),'показників')+stat('Частка відхилень',percent(alerts,total),'від усіх у вибірці');
+ $('#heading').textContent='Відхилення за 10 секунд';
+ $('.legend').innerHTML='<span>Кількість відхилень</span><span class="selected">Вибраний інтервал</span>';
+ graph(rows.map(r=>[r.alerts]),10,i=>{
+   const r=rows[i],x=r.sample,u=' '+units[sensor];
+   let detail=field('Відхилення',r.alerts+' із '+r.total)+field('Частка',percent(r.alerts,r.total));
+   if(sensor!=='all')detail+=field('Середнє',fmt(x.mean)+u)+field('Мін. і макс.',fmt(x.low)+' – '+fmt(x.high)+u);
+   else for(const [key,label] of Object.entries({temperature:'Температура',humidity:'Вологість',light:'Світло'}))
+      detail+=field(label,data.find(d=>d.sensor===key&&d.bucket===i).alerts);
+   return detail;
+ });
+ $('#note').textContent='Вибери стовпчик для перегляду інтервалу. Межі емулятора — 5–38 °C, 20–95 % вологості та 0–120 000 лк. Частота вимірювання різна, тому порівнюй частки відхилень.';
+ $('#source').textContent='Джерело — локальна PostgreSQL, серія 2. Час відлічується від першого вимірювання. Дані збережено у файлі.';
+ csv=[['sensor','second','total','alerts','mean','min','max'],...data.map(x=>[x.sensor,x.bucket*10,x.total,x.alerts,x.mean,x.low,x.high])];
+}
+function cache(){
+ $('#title').textContent='Кеш каталогу';
+ $('#subtitle').textContent='Два десятихвилинні прогони з чотирма користувачами';
+ $('#stats').innerHTML=stat('HTTP-запити',fmt(off.requests+on.requests),'за два прогони')+stat('Менше SQL-запитів',percent(off.sql-on.sql,off.sql),'за однаковий час')+stat('Влучання',percent(on.hits,on.hits+on.misses),'для списку книжок');
+ $('#heading').textContent='SQL-запити за хвилину';
+ $('.legend').innerHTML='<span>Без кешу</span><span>З кешем</span><span class="selected">Без кешу у вибраній парі</span>';
+ graph(off.series.map((n,i)=>[n,on.series[i]]),60,i=>field('Без кешу',fmt(off.series[i]))+field('З кешем',fmt(on.series[i]))+field('Зменшення',percent(off.series[i]-on.series[i],off.series[i])));
+ $('#note').textContent='Кеш зменшив кількість звернень до бази. Затримка p95 натомість зросла з '+fmt(off.p95)+' до '+fmt(on.p95)+' мс. На час відповіді також впливали інші процеси на ПК.';
+ $('#source').textContent='Джерело — журнали loadtest/local-off.json та local-on.json. Враховано лише запити генератора навантаження.';
+ csv=[['minute','sql_off','sql_on'],...off.series.map((n,i)=>[i+1,n,on.series[i]])];
+}
+function render(){
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+ document.querySelectorAll('[data-sensor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sensor===sensor));
+ $('.tabs').style.display=view==='green'?'flex':'none';
+ if(view==='green')greenhouse();else cache();
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+document.querySelectorAll('[data-sensor]').forEach(b=>b.onclick=()=>{sensor=b.dataset.sensor;render()});
+$('#download').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([csv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ link.download=view==='green'?'greenhouse-'+sensor+'.csv':'cache.csv';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render();
+</script>
+</html>

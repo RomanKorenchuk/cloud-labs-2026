@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --ignore-scripts && npm test
+      - run: node scripts/monitor.mjs --check
       - run: docker build -t study-shelf:test .
       - run: docker build -t sensors:test lab3/emulator
   deploy:

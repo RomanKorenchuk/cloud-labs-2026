@@ -13,6 +13,16 @@ const book = await post.json();
 console.log('1. New book', book);
 const byId = await fetch(api + '/books/' + book.id);
 assert.deepEqual(await byId.json(), book);
+for (const q of ['solARis', 'Lem']) {
+  const result = await fetch(api + '/books/search?q=' + encodeURIComponent(q));
+  assert.equal(result.status, 200);
+  assert.equal(result.headers.get('x-cache'), 'BYPASS');
+  assert.ok((await result.json()).some((item) => item.id === book.id));
+}
+assert.equal((await fetch(api + '/books/search?q=%20')).status, 400);
+const literal = await (await fetch(api + '/books/search?q=%25')).json();
+assert.ok(literal.every((item) => item.title.includes('%') || item.author.includes('%')));
+console.log('1. Title and author search passed');
 for (const mode of ['off', 'on', 'on']) {
   const list = await fetch(api + '/books?cache=' + mode);
   await list.json();

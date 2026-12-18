@@ -15,5 +15,6 @@ crash.*
 .aws/
 .DS_Store
 local/
+buckets.json
 *.docx
 *.pdf
