@@ -48,4 +48,13 @@ unset API_KEY
 
 В іншому терміналі відкрийте `aws logs tail /aws/lambda/greenhouse-process --since 5m --follow`. Приймання, обробку й читання в AWS здійснюють лише функції. Обидва запити до API потребують ключа.
 
-[Архітектура](docs/ARCHITECTURE.md), [емулятор](emulator/README.md), [приймання](docs/INGEST.md), [обробка](docs/PROCESSING.md), [дані](docs/DATA.md), [черга помилок](docs/DLQ.md). Функції зберігаються у functions/, хмарні ресурси в terraform/.
+## Структура каталогу
+
+| Шлях | Вміст |
+|---|---|
+| [emulator/](emulator/README.md) | Емулятор трьох датчиків (`emit.mjs`), `Dockerfile` та інструкція із запуску |
+| `functions/` | Код Lambda: `ingest.mjs` приймає подію і кладе її в SQS, `store.mjs` записує та читає історію, `core.mjs` містить валідацію і правила для кожного типу датчика |
+| `terraform/` | Модуль `main.tf`: API Gateway, три функції Lambda, черга SQS і черга невдалих подій. Функції, що працюють з базою, розміщено в приватних підмережах із групою безпеки застосунку, якій дозволено підключення до RDS на порт 5432. Модуль підключається з кореневого `terraform/iot.tf` |
+| `docs/` | [Архітектура](docs/ARCHITECTURE.md), [приймання](docs/INGEST.md), [обробка](docs/PROCESSING.md), [дані](docs/DATA.md), [локальний тест](docs/LOCAL.md), результати хмарної перевірки |
+| `local.mjs` | Локальний адаптер замість API Gateway і SQS для перевірки без хмари |
+| `summary.sql` | SQL-запит, що групує вимірювання другого локального прогону в 10-секундні інтервали |
