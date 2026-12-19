@@ -6,10 +6,16 @@
 
 | Сервіс | Локально | Хмара |
 |---|---|---|
-| Каталог книг | http://127.0.0.1:8080 | Після розгортання див. `terraform -chdir=terraform output -raw url` |
-| Датчики | http://127.0.0.1:8090/ingest | Після розгортання див. `terraform -chdir=terraform output -raw iot_url` і шлях /ingest |
+| Каталог книг | http://127.0.0.1:8080 | `http://shelf-alb-1588261600.eu-north-1.elb.amazonaws.com` |
+| Датчики | http://127.0.0.1:8090/ingest | `https://x0okv26m0h.execute-api.eu-north-1.amazonaws.com/ingest` |
 
-Публічні адреси ще не отримані. Локальні тести та перевірка плану з імітацією AWS не підтверджують розгортання у хмарі.
+Адреси наведено для тестового розгортання 19.12.2026 у Стокгольмі. Після видалення ресурсів вони припиняють працювати. Для повторного запуску використовуйте власні значення `terraform -chdir=terraform output -raw url` та `terraform -chdir=terraform output -raw iot_url`. Ключ датчиків у репозиторії не зберігається.
+
+### Перевірка в AWS
+
+1. Перед створенням сервісів Terraform налаштував місячний бюджет 5 USD і попередження при перевищенні 1 USD до врахування кредитів.
+2. У приватній PostgreSQL на RDS збережено книжку The Star Diaries. Через ALB запит до версії v1 о 14:12 UTC повернув `/health` зі статусом ok та запис з id 1.
+3. [Коміт 9541a86](https://github.com/RomanKorenchuk/cloud-labs-2026/commit/9541a86) змінив відповідь головної сторінки. [GitHub Actions](https://github.com/RomanKorenchuk/cloud-labs-2026/actions/runs/50497425234) отримав роль через OIDC, опублікував образ в ECR і оновив ECS. О 14:15 UTC через ту саму адресу підтверджено v2 і другий запис з id 2. [Відповіді API до і після оновлення](results/deployment.json).
 
 ## 1. Каталог книг
 

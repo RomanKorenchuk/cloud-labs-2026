@@ -1,0 +1,24 @@
+[
+  {
+    "utc": "2026-12-19T14:12:36.6625032Z",
+    "revision": "Study Shelf v1",
+    "health": "ok",
+    "book": {
+      "id": 1,
+      "title": "The Star Diaries",
+      "author": "Stanislaw Lem",
+      "added_at": "2026-12-19T14:12:36.606Z"
+    }
+  },
+  {
+    "utc": "2026-12-19T14:15:09.2943985Z",
+    "revision": "Study Shelf v2",
+    "health": "ok",
+    "book": {
+      "id": 2,
+      "title": "The Star Diaries",
+      "author": "Stanislaw Lem",
+      "added_at": "2026-12-19T14:15:09.254Z"
+    }
+  }
+]
