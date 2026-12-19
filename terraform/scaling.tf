@@ -67,6 +67,7 @@ resource "aws_cloudwatch_metric_alarm" "full" {
   threshold           = aws_appautoscaling_target.api.max_capacity
   comparison_operator = "GreaterThanOrEqualToThreshold"
   treat_missing_data  = "missing"
+  actions_enabled     = true
   alarm_actions       = [aws_sns_topic.alerts.arn]
   ok_actions          = [aws_sns_topic.alerts.arn]
 }

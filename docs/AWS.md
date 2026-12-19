@@ -9,8 +9,8 @@
 3. Для першого запуску потрібні вільні назви ресурсів, дві зони доступності та відсутність наявного OIDC-провайдера GitHub у цьому акаунті. Не видаляйте наявні ресурси заради розгортання.
 
 ```bash
-export AWS_REGION=eu-central-1 AWS_PROFILE=study
-aws login --profile study --region eu-central-1
+export AWS_REGION=eu-north-1 AWS_PROFILE=study
+aws login --profile study --region eu-north-1
 aws sts get-caller-identity
 npm ci --prefix lab3/functions --ignore-scripts
 terraform -chdir=terraform init

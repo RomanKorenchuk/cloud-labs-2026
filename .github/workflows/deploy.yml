@@ -18,6 +18,7 @@ jobs:
           node-version: '24'
       - run: npm ci --ignore-scripts && npm test
       - run: node scripts/monitor.mjs --check
+      - run: node loadtest/compare.mjs local --check
       - run: docker build -t study-shelf:test .
       - run: docker build -t sensors:test lab3/emulator
   deploy:
@@ -32,7 +33,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION || 'eu-central-1' }}
+          aws-region: ${{ vars.AWS_REGION || 'eu-north-1' }}
       - uses: aws-actions/amazon-ecr-login@v2
         id: login
       - name: Build and publish
