@@ -35,6 +35,8 @@ curl 'http://127.0.0.1:8080/books?cache=off'
 
 ## 2. Навантаження
 
+У двох хмарних прогонах по десять хвилин виконано 51 380 запитів без помилок. З кешем частота звернень до PostgreSQL зменшилася з 39,65 до 18,43 за секунду. [Зведення показників](results/aws-summary.csv) · [Графік першого масштабування](results/off/cloudwatch-1.png) · [Переходи сигналу](results/notifications.json).
+
 Сценарій у [loadtest](loadtest/README.md). Результати та пояснення містять [LOADTEST](docs/LOADTEST.md), [CACHE](docs/CACHE.md), [AUTOSCALING](docs/AUTOSCALING.md) і [ALERTS](docs/ALERTS.md).
 
 ## 3. Датчики

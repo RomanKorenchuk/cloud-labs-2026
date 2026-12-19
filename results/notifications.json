@@ -1,0 +1,21 @@
+{
+  "alarm": "StudyShelf-AtCapacity",
+  "events": [
+    {
+      "utc": "2026-12-19T14:25:41+00:00",
+      "from": "OK",
+      "to": "ALARM",
+      "reason": "Threshold Crossed: 1 datapoint [3.0 (19/12/26 14:24:00)] was greater than or equal to the threshold (3.0)."
+    },
+    {
+      "utc": "2026-12-19T14:46:41+00:00",
+      "from": "ALARM",
+      "to": "OK",
+      "reason": "Threshold Crossed: 1 datapoint [2.0 (19/12/26 14:45:00)] was not greater than or equal to the threshold (3.0)."
+    }
+  ],
+  "snsDeliveriesByMinute": {
+    "2026-12-19T14:25:00+00:00": 1,
+    "2026-12-19T14:46:00+00:00": 1
+  }
+}
