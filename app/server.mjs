@@ -7,7 +7,7 @@ await db.query(`CREATE TABLE IF NOT EXISTS books (
  added_at timestamptz DEFAULT now() NOT NULL)`);
 const ttl = 45000;
 let cache;
-const revision = 'Study Shelf v1';
+const revision = 'Study Shelf v2';
 async function route(req, res) {
   const url = new URL(req.url, 'http://localhost');
   function reply(code, data, mode = 'NONE', sql = 0) {
@@ -21,7 +21,11 @@ async function route(req, res) {
   }
   try {
     if (req.method === 'GET' && url.pathname === '/')
-      return reply(200, { name: revision, paths: ['/health', '/books', '/books/{id}', '/books/search?q=Solaris'] });
+      return reply(200, {
+        name: revision,
+        paths: ['/health', '/books', '/books/{id}', '/books/search?q=Solaris'],
+        catalog: { limit: 25, cacheSeconds: ttl / 1000, bypass: '/books?cache=off' },
+      });
     if (req.method === 'GET' && url.pathname === '/health') {
       await db.query('SELECT 1');
       return reply(200, { status: 'ok' }, 'NONE', 1);
